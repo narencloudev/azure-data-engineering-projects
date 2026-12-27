@@ -46,6 +46,6 @@ Metadata-driven ingestion · Medallion architecture · Data quality · CDC · Go
 | 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
 
 ![Lakeflow](https://img.shields.io/badge/Lakeflow-Declarative_Pipelines-FF3621?style=flat-square&logo=databricks&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=SQL-Server&logoColor=white)
 ![AUTO CDC](https://img.shields.io/badge/AUTO_CDC-Upserts-DC2626?style=flat-square)
 ![SCD](https://img.shields.io/badge/SCD_Type_1_&_2-History-7C3AED?style=flat-square)
