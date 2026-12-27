@@ -1,8 +1,8 @@
 <div align="left">
 
-# 🌩️ Az&#117;re Data Engineering Projects
+# 🌩️ Azure re Data Engineering Projects
 
-### End-to-End data pipelines on Microsoft Az&#117;re and Databricks
+### End-to-End data pipelines on Microsoft Azure re and Databricks
 
 </div>
 
@@ -16,12 +16,12 @@
 
 | | |
 | --- | --- |
-| 🔄 **Ingestion** | Az&#117;re Data Factory, metadata-driven, Postgres and CSV sources |
+| 🔄 **Ingestion** | Azure re Data Factory, metadata-driven, Postgres and CSV sources |
 | 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
 | ⚡ **Processing** | Databricks, PySpark |
 | 🔁 **Load Types** | Full reload, append, watermark-based merge |
 | 📧 **Auditing** | Audit log tables and Logic Apps email alerts |
-| 🔐 **Governance** | Unity Catalog, Az&#117;re Key Vault, managed identities |
+| 🔐 **Governance** | Unity Catalog, Azure re Key Vault, managed identities |
 
 `ADF` `PySpark` `Unity Catalog` `Logic Apps`
 
