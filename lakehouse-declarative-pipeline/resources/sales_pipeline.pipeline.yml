@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    sales_pipeline:
+      name: sales_declarative_pipeline_${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      channel: CURRENT
+
+      libraries:
+                - glob:
+            include: ../pipeline/declarative_pipeline/transformations/**
