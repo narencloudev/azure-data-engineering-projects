@@ -1,51 +1,18 @@
-# Azure Data Engineer Portfolio
+# Azure Data Engineering Projects
 
-Welcome to my Data Engineering Portfolio.
-
-This repository showcases my hands-on data engineering projects, demonstrating practical experience with Azure services, data ingestion, data transformation, data storage, and data pipeline development.
-
-## Technical Skills
-
-- **Azure:** Azure Data Factory, Azure Data Lake Storage Gen2, Azure KeyVault
-- **Data Engineering:** ETL/ELT, Batch Processing, Metadata-Driven Pipelines
-- **Big Data:** Apache Spark, PySpark, Delta Lake, Azure Databricks
-- **Databases:** SQL Server, PostgreSQL, Azure SQL
-- **Programming:** SQL, Python, PySpark
-- **DevOps:** Git, GitHub, CI/CD
+End-to-end data engineering projects built on Microsoft Azure and Databricks, covering metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.
 
 ## Projects
 
-### 1. Healthcare Data Engineering Platform
+| Project | Focus | Key Skills |
+| --- | --- | --- |
+| [Healthcare Data Engineering Platform](./healthcare-data-engineering-platform) | Metadata-driven ingestion for a multi-hospital healthcare network | Azure Data Factory, Databricks, PySpark, Delta Lake, Unity Catalog, Azure Logic Apps |
+| [Regional Sales Lakehouse using Lakeflow Declarative Pipelines](./regional-sales-lakehouse-declarative-pipeline) | Regional sales pipeline with Bronze, Silver, and Gold layers | Databricks, SQL, Delta Lake, Lakeflow Declarative Pipelines, AUTO CDC, SCD Type 1 and Type 2 |
 
-**Technologies:** Azure Data Factory, Azure Data Lake Storage Gen2, Azure Databricks, PySpark, Delta Lake, PostgreSQL, SQL
+## Tech Stack
 
-An end-to-end healthcare data engineering solution designed to integrate hospital and external partner data using metadata-driven ingestion, automated data processing, and a Bronze-Silver-Gold architecture.
+Azure Data Factory · Databricks · ADLS Gen2 · Delta Lake · Unity Catalog · Spark SQL · PySpark · SQL · Azure DevOps · GitHub
 
-[View Healthcare Project](projects/healthcare-data-engineering-platform/README.md)
+## About Me
 
-### 2. Retail Data Engineering Pipeline
-
-**Status:** Planned
-
-Project documentation and implementation details will be added as development progresses.
-
-### 3. Sales Analytics Data Pipeline
-
-**Status:** Planned
-
-Project documentation and implementation details will be added as development progresses.
-
-## Repository Structure
-
-```text
-projects/
-├── healthcare-data-engineering-platform/
-├── retail-data-engineering-pipeline/
-└── sales-analytics-data-pipeline/
-```
-
-## Purpose
-
-The goal of this repository is to demonstrate practical Azure Data Engineering skills through real-world-inspired projects, implementation documentation, architecture diagrams, and reusable code.
-
-**Note:** Project descriptions and implementation status will be updated as each project progresses.
+Azure Data Engineer with 7+ years of IT experience, including 3+ years in Azure data engineering and cloud data support roles, with nearly 2 years building Azure data pipelines in healthcare.
