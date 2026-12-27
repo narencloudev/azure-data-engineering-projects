@@ -1,6 +1,6 @@
 <div align="left">
 
-# 🌩️ Azure re Data Engineering Projects
+# 🌩 Azure Data Engineering Projects
 
 ### End-to-end Azure and Databricks data pipelines with metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.
 
@@ -16,14 +16,14 @@
 
 | | |
 | --- | --- |
-| 🔄 **Ingestion** | Azure re Data Factory, metadata-driven, SQLServer and CSV sources |
+| 🔄 **Ingestion** | Azure Data Factory, metadata-driven, SQL Server and CSV sources |
 | 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
 | ⚡ **Processing** | Databricks, PySpark |
 | 🔁 **Load Types** | Full reload, append, watermark-based merge |
 | 📧 **Auditing** | Audit log tables and Logic Apps email alerts |
-| 🔐 **Governance** | Unity Catalog, Azure re Key Vault, managed identities |
+| 🔐 **Governance** | Unity Catalog, Azure Key Vault, managed identities |
 
-`ADF` `PySpark` `Unity Catalog` `Logic Apps`
+`ADF` `PySpark` `Unity Catalog` `Logic Apps` `SQL Server` `Metadata-Driven`
 
 ---
 
@@ -35,9 +35,9 @@
 | --- | --- |
 | 🧵 **Pipeline** | Lakeflow Declarative Pipelines, SQL |
 | 🔀 **Multi-Source** | Append Flow combining East and West sales |
-| ✅ **Data Quality** | Expectations with quarantine for invalid records |
+| ✅ **Data Quality** | Expectations with invalid records dropped and tracked through metrics |
 | 🔁 **Change Handling** | AUTO CDC with SCD Type 1 and Type 2 |
 | 📊 **Gold Layer** | dim_customers, dim_products, fact_sales |
 | 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
 
-`Lakeflow` `SQL` `AUTO CDC` `SCD`
+`Lakeflow` `SQL` `Append Flow` `Expectations` `AUTO CDC` `SCD Type 1 & 2`
