@@ -2,7 +2,7 @@
 
 # 🌩️ Az&#117;re Data Engineering Projects
 
-### End-to-end data pipelines on Microsoft Az&#117;re and Databricks
+### End-to-End data pipelines on Microsoft Az&#117;re and Databricks
 
 Metadata-driven ingestion · Medallion architecture · Data quality · CDC · Governed lakehouse design
 
