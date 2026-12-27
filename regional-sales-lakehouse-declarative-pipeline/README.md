@@ -1,28 +1,42 @@
-# Databricks Declarative Pipelines: From Regional Sales Data to a Trusted Business Report
-
-![Databricks](https://img.shields.io/badge/Databricks-Lakeflow-FF3621?style=for-the-badge)
-![SQL](https://img.shields.io/badge/Language-SQL-2563EB?style=for-the-badge)
-![Architecture](https://img.shields.io/badge/Architecture-Medallion-7C3AED?style=for-the-badge)
-
-![Streaming Tables](https://img.shields.io/badge/Streaming_Tables-Incremental-0EA5E9?style=flat-square)
-![Append Flow](https://img.shields.io/badge/Append_Flow-Multi_Source-F97316?style=flat-square)
-![Expectations](https://img.shields.io/badge/Expectations-Data_Quality-16A34A?style=flat-square)
-![Auto CDC](https://img.shields.io/badge/Auto_CDC-Upserts-DC2626?style=flat-square)
-![SCD Type 1](https://img.shields.io/badge/SCD_Type_1-Latest_Value-64748B?style=flat-square)
-![SCD Type 2](https://img.shields.io/badge/SCD_Type_2-History-D97706?style=flat-square)
-![Dimensional Modelling](https://img.shields.io/badge/Dimensional_Modelling-Dim_and_Fact-7C3AED?style=flat-square)
-
-
-| Field | Details |
-| --- | --- |
-| **Project Type** | End-to-End Data Engineering Project |
-| **Platform** | Databricks Lakeflow Declarative Pipelines |
-| **Language** | SQL |
-| **Architecture** | Medallion Architecture |
-| **Layers** | Source, Bronze, Silver, Gold |
-| **Final Output** | Business-ready dimensional model |
+# 🛒 Regional Sales Lakehouse using Lakeflow Declarative Pipelines
 
 > *I built this project around a simple business problem. A sales company receives customer, product, and sales data every day. Sales arrive separately from the East and West regions. Customers move between regions, product categories change, and some records arrive with invalid values. The business does not want raw tables. The business wants one trusted answer: how much did we sell, by region and category?*
+
+
+<table width="100%">
+  <tr>
+    <th align="left" width="25%">Field</th>
+    <th align="left">Details</th>
+  </tr>
+  <tr>
+    <td><b>Project Type</b></td>
+    <td>End-to-End Data Engineering Project</td>
+  </tr>
+  <tr>
+    <td><b>Platform</b></td>
+    <td>Databricks Lakeflow Declarative Pipelines</td>
+  </tr>
+  <tr>
+    <td><b>Language</b></td>
+    <td>SQL</td>
+  </tr>
+  <tr>
+    <td><b>Architecture</b></td>
+    <td>Medallion Architecture</td>
+  </tr>
+  <tr>
+    <td><b>Layers</b></td>
+    <td>Source, Bronze, Silver, Gold</td>
+  </tr>
+  <tr>
+    <td><b>Final Output</b></td>
+    <td>Business-ready dimensional model</td>
+  </tr>
+  <tr>
+    <td><b>Tags</b></td>
+    <td><code>Databricks Lakeflow</code> <code>SQL</code> <code>Medallion Architecture</code> <code>Streaming Tables</code> <code>Append Flow</code> <code>Expectations</code> <code>AUTO CDC</code> <code>SCD Type 1</code> <code>SCD Type 2</code> <code>Dimensional Modelling</code></td>
+  </tr>
+</table>
 
 ---
 
@@ -44,8 +58,7 @@
 | 12 | [CI/CD](#cicd) |
 | 13 | [Problems I Faced](#problems-i-faced) |
 | 14 | [What I Achieved](#what-i-achieved) |
-| 15 | [Interview Recall](#interview-recall) |
-| 16 | [References & Further Reading](#references--further-reading) |
+| 15 | [References & Further Reading](#references--further-reading) |
 
 ---
 
@@ -156,7 +169,6 @@ declarative/
 | Silver | Streaming Table | `APPLY CHANGES INTO` Auto CDC | Trusted current and historical records |
 | Gold Dimensions | Streaming Table | Auto CDC with SCD Type 2 | Region, category, and price history |
 | Gold Fact | Streaming Table | Auto CDC with SCD Type 1 | Latest version of every sale |
-| Quarantine | Streaming Table | Expectations with drop action | Isolate invalid sales records |
 
 ---
 
@@ -225,7 +237,7 @@ Bronze answers: **what did we receive?**
 - Expectations identify invalid records at ingestion
 - Append Flow combines East and West sales into `bronze_sales`
 - `source_region` preserves the origin of every sale
-- Invalid sales records are isolated in quarantine
+- Invalid records are dropped by expectations and tracked through expectation metrics
 
 | Expectation Action | Meaning |
 | --- | --- |
@@ -558,8 +570,8 @@ resources:
       continuous: false
       channel: CURRENT
 
-      libraries:
-                - glob:
+     libraries:
+        - glob:
             include: ../pipeline/declarative_pipeline/transformations/**
 ```
 
@@ -596,40 +608,6 @@ databricks bundle run sales_pipeline --target dev
 > [!IMPORTANT]
 >
 > *Final result: raw regional data enters the pipeline, and a trusted dimensional model comes out, ready for business analysis.*
-
----
-
-## Interview Recall
-
-<details>
-<summary><b>Why Declarative Pipelines?</b></summary>
-
-I declare tables, transformations, and quality rules in SQL. Databricks manages dependencies, execution order, incremental processing, and monitoring.
-</details>
-
-<details>
-<summary><b>Why Append Flow?</b></summary>
-
-East and West sales append incrementally into one `bronze_sales` streaming table. A new region needs only one more flow.
-</details>
-
-<details>
-<summary><b>Streaming table vs materialized view?</b></summary>
-
-A streaming table processes only new data incrementally. A materialized view stores a computed result for business queries.
-</details>
-
-<details>
-<summary><b>What does Auto CDC do?</b></summary>
-
-It applies upserts using keys and a sequence column, and maintains SCD Type 1 or SCD Type 2 without manual merge code.
-</details>
-
-<details>
-<summary><b>How do you debug a failed pipeline?</b></summary>
-
-I check the failed flow, event logs, expectation metrics, and lineage, then fix the earliest failing layer first.
-</details>
 
 ---
 
