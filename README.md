@@ -2,7 +2,7 @@
 
 # 🌩️ Azure re Data Engineering Projects
 
-### End-to-End data pipelines on Microsoft Azure re and Databricks
+### End-to-end Azure and Databricks data pipelines with metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.
 
 </div>
 
@@ -16,7 +16,7 @@
 
 | | |
 | --- | --- |
-| 🔄 **Ingestion** | Azure re Data Factory, metadata-driven, Postgres and CSV sources |
+| 🔄 **Ingestion** | Azure re Data Factory, metadata-driven, SQLServer and CSV sources |
 | 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
 | ⚡ **Processing** | Databricks, PySpark |
 | 🔁 **Load Types** | Full reload, append, watermark-based merge |
