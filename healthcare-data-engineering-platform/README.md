@@ -51,12 +51,12 @@ Data flows from the source systems through ingestion and transformation to consu
 
 | Layer | What I Used |
 |---|---|
-| 🔄 **Ingestion** | 【entity-Azure¦canonical_name=Azure】 Data Factory, driven by metadata from a SQL control table |
+| 🔄 **Ingestion** | Azure Data Factory, driven by metadata from a SQL control table |
 | ⚡ **Transformation** | Databricks with PySpark and Delta Lake, through Bronze, Silver, and Gold layers |
 | 🗂 **Orchestration** | ADF pipelines with a SQL database holding control, watermark, and audit tables |
-| 🔐 **Governance & Security** | Unity Catalog, 【entity-Azure Key Vault¦canonical_name=Azure】, and managed identities |
-| 📧 **Alerting** | 【entity-Azure Logic Apps¦canonical_name=Azure】 for automatic status emails |
-| 🚀 **CI/CD** | 【entity-GitHub¦canonical_name=GitHub】, for both ADF and Databricks repositories |
+| 🔐 **Governance & Security** | Unity Catalog, Azure , and managed identities |
+| 📧 **Alerting** | Azure for automatic status emails |
+| 🚀 **CI/CD** | Github, for both ADF and Databricks repositories |
 | 📊 **Consumption** | Databricks AI/BI Dashboards built on Gold tables |
 
 ---
