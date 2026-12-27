@@ -1,20 +1,45 @@
-<div align="center">
-
 # 🏥 Healthcare Data Engineering Platform
 
-### Metadata-Driven Data Platform on 【entity-Azure¦canonical_name=Azure】 & Databricks
+> *I built this project around a simple problem. A multi-hospital healthcare network receives data from an internal hospital system in SQL server and recurring CSV feeds from external partners. Building a separate pipeline for every source is slow and hard to maintain. So I built one reusable ADF pipeline driven by a SQL control table: onboarding a new source means adding a row, not building a new pipeline.*
 
-An end-to-end, metadata-driven data engineering project for a multi-hospital healthcare network. I built a single reusable 【entity-Azure¦canonical_name=Azure】 Data Factory pipeline that ingests PostgreSQL and CSV sources from a SQL control table and transforms the data through a Bronze, Silver, and Gold medallion architecture on Databricks, with every run automatically audited and reported by email.
-
-`Microsoft Azure` `Databricks` `Azure Data Factory` `PySpark` `Delta Lake` `Unity Catalog` `ADLS Gen2` `PostgreSQL`
-
-</div>
-
----
+<table width="100%">
+  <tr>
+    <th align="left" width="25%">Field</th>
+    <th align="left">Details</th>
+  </tr>
+  <tr>
+    <td><b>Project Type</b></td>
+    <td>End-to-End Data Engineering Project</td>
+  </tr>
+  <tr>
+    <td><b>Platform</b></td>
+    <td>Microsoft Azure and Databricks</td>
+  </tr>
+  <tr>
+    <td><b>Language</b></td>
+    <td>PySpark, SQL</td>
+  </tr>
+  <tr>
+    <td><b>Architecture</b></td>
+    <td>Metadata-Driven Medallion Architecture</td>
+  </tr>
+  <tr>
+    <td><b>Layers</b></td>
+    <td>Source, Bronze, Silver, Gold</td>
+  </tr>
+  <tr>
+    <td><b>Final Output</b></td>
+    <td>Gold reporting tables and dashboards</td>
+  </tr>
+  <tr>
+    <td><b>Tags</b></td>
+    <td><code>Microsoft Azure</code> <code>Databricks</code> <code>Azure Data Factory</code> <code>PySpark</code> <code>Delta Lake</code> <code>Unity Catalog</code> <code>ADLS Gen2</code> <code>SQL-Server</code> <code>Metadata-Driven</code> <code>Logic Apps</code></td>
+  </tr>
+</table>
 
 ## 🎯 Problem
 
-A multi-hospital healthcare network receives data from an internal hospital system in PostgreSQL and recurring CSV feeds from external partners. Building a separate pipeline for every source is slow to develop and hard to maintain.
+A multi-hospital healthcare network receives data from an internal hospital system in SQL-Server and recurring CSV feeds from external partners. Building a separate pipeline for every source is slow to develop and hard to maintain.
 
 I solved this with a **metadata-driven design**: one reusable ADF pipeline reads a SQL control table and ingests every source based on its configuration. Onboarding a new source means adding a row to the control table, not building a new pipeline.
 
@@ -40,7 +65,7 @@ Data flows from the source systems through ingestion and transformation to consu
 
 1. I maintain source configurations in the **table_config** control table
 2. The ADF pipeline reads the control table and picks up every active source
-3. Data is ingested from **PostgreSQL and CSV** sources into the Landing zone
+3. Data is ingested from **SQL-Server and CSV** sources into the Landing zone
 4. Databricks notebooks load data into **Bronze** as raw Delta tables
 5. **Silver** applies cleaning, standardization, and data quality checks
 6. **Gold** builds curated reporting tables for dashboards
@@ -64,7 +89,7 @@ Data flows from the source systems through ingestion and transformation to consu
 
 | Folder | Contents |
 |---|---|
-| `01_Sources Data/` | Sample source data and setup scripts: PostgreSQL source table DDL and seed data, plus initial and incremental CSV drops for external partner feeds |
+| `01_Sources Data/` | Sample source data and setup scripts: SQL-Server source table DDL and seed data, plus initial and incremental CSV drops for external partner feeds |
 | `02_Metadata Table Queries/` | DDL and seed scripts for the ctrl schema: table_config, watermark, and audit_log |
 | `03_Gold STTM/` | Source-to-target mapping workbook used to design the Gold-layer notebooks |
 | `04_Azure Data Factory Repository/` | ADF Git-integrated repo: pipelines, datasets, linked services, and factory config |
@@ -74,4 +99,4 @@ Data flows from the source systems through ingestion and transformation to consu
 
 ## 🛠 Tech Stack
 
-Azure Data Factory · ADLS Gen2 · Azure SQL Database · Azure Key Vault · Azure Logic Apps · Databricks · Delta Lake · Unity Catalog · PySpark · PostgreSQL · GitHub
+Azure Data Factory · ADLS Gen2 · Azure SQL Database · Azure Key Vault · Azure Logic Apps · Databricks · Delta Lake · Unity Catalog · PySpark · SQL-Server · GitHub
