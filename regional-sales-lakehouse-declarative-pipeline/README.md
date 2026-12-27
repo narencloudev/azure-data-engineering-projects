@@ -528,7 +528,7 @@ GROUP BY source_region;
 
 ```yaml
 bundle:
-  name: databricks-declarative-pipelines-project
+  name: regional-sales-lakehouse
 
 include:
     - resources/*.yml
@@ -570,7 +570,7 @@ resources:
       continuous: false
       channel: CURRENT
 
-     libraries:
+      libraries:
         - glob:
             include: ../pipeline/declarative_pipeline/transformations/**
 ```
