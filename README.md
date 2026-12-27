@@ -1,6 +1,6 @@
 <div align="center">
 
-# Az&#117;re Data Engineering Projects
+# 🌩️ Az&#117;re Data Engineering Projects
 
 ### End-to-end data pipelines on Microsoft Az&#117;re and Databricks
 
