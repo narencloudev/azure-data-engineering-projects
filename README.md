@@ -1,18 +1,51 @@
-# Azure Data Engineering Projects
+<div align="center">
 
-End-to-end data engineering projects built on Microsoft Azure and Databricks, covering metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.
+# Az&#117;re Data Engineering Projects
 
-## Projects
+### End-to-end data pipelines on Microsoft Az&#117;re and Databricks
 
-| Project | Focus | Key Skills |
-| --- | --- | --- |
-| [Healthcare Data Engineering Platform](./healthcare-data-engineering-platform) | Metadata-driven ingestion for a multi-hospital healthcare network | Azure Data Factory, Databricks, PySpark, Delta Lake, Unity Catalog, Azure Logic Apps |
-| [Regional Sales Lakehouse using Lakeflow Declarative Pipelines](./regional-sales-lakehouse-declarative-pipeline) | Regional sales pipeline with Bronze, Silver, and Gold layers | Databricks, SQL, Delta Lake, Lakeflow Declarative Pipelines, AUTO CDC, SCD Type 1 and Type 2 |
+Metadata-driven ingestion · Medallion architecture · Data quality · CDC · Governed lakehouse design
 
-## Tech Stack
+</div>
 
-Azure Data Factory · Databricks · ADLS Gen2 · Delta Lake · Unity Catalog · Spark SQL · PySpark · SQL · Azure DevOps · GitHub
+---
 
-## About Me
+## 🚀 Projects
 
-Azure Data Engineer with 7+ years of IT experience, including 3+ years in Azure data engineering and cloud data support roles, with nearly 2 years building Azure data pipelines in healthcare.
+### **→** 🏥 [1. Healthcare Data Engineering Platform](./healthcare-data-engineering-platform)
+
+> Metadata-driven data platform for a multi-hospital healthcare network. One reusable ADF pipeline ingests every source from a SQL control table, with automatic auditing and email reporting on every run.
+
+| | |
+| --- | --- |
+| 🔄 **Ingestion** | Az&#117;re Data Factory, metadata-driven, Postgres and CSV sources |
+| 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
+| ⚡ **Processing** | Databricks, PySpark |
+| 🔁 **Load Types** | Full reload, append, watermark-based merge |
+| 📧 **Auditing** | Audit log tables and Logic Apps email alerts |
+| 🔐 **Governance** | Unity Catalog, Az&#117;re Key Vault, managed identities |
+
+![ADF](https://img.shields.io/badge/Azure_Data_Factory-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Unity Catalog](https://img.shields.io/badge/Unity_Catalog-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![Logic Apps](https://img.shields.io/badge/Logic_Apps-0F6CBD?style=flat-square&logo=microsoftazure&logoColor=white)
+
+---
+
+### **→** 🛒 [2. Regional Sales Lakehouse using Lakeflow Declarative Pipelines](./regional-sales-lakehouse-declarative-pipeline)
+
+> Declarative pipeline combining East and West regional sales into one trusted dimensional model, handling new data, changed data, and bad data automatically.
+
+| | |
+| --- | --- |
+| 🧵 **Pipeline** | Lakeflow Declarative Pipelines, SQL |
+| 🔀 **Multi-Source** | Append Flow combining East and West sales |
+| ✅ **Data Quality** | Expectations with quarantine for invalid records |
+| 🔁 **Change Handling** | AUTO CDC with SCD Type 1 and Type 2 |
+| 📊 **Gold Layer** | dim_customers, dim_products, fact_sales |
+| 🏠 **Architecture** | Bronze, Silver, Gold medallion on Delta Lake |
+
+![Lakeflow](https://img.shields.io/badge/Lakeflow-Declarative_Pipelines-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![AUTO CDC](https://img.shields.io/badge/AUTO_CDC-Upserts-DC2626?style=flat-square)
+![SCD](https://img.shields.io/badge/SCD_Type_1_&_2-History-7C3AED?style=flat-square)
