@@ -1,4 +1,4 @@
-<div align="center">
+<div align="left">
 
 # 🌩️ Az&#117;re Data Engineering Projects
 
