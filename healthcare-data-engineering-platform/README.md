@@ -13,7 +13,7 @@
   </tr>
   <tr>
     <td><b>Platform</b></td>
-    <td>【entity-Microsoft Azure¦canonical_name=Microsoft Azure】 and Databricks</td>
+    <td>Microsoft Azure and Databricks</td>
   </tr>
   <tr>
     <td><b>Language</b></td>
@@ -33,7 +33,7 @@
   </tr>
   <tr>
     <td><b>Tags</b></td>
-    <td><code>【entity-Microsoft Azure¦canonical_name=Microsoft Azure】</code> <code>Databricks</code> <code>Azure Data Factory</code> <code>PySpark</code> <code>【entity-Delta¦canonical_name=Delta】 Lake</code> <code>Unity Catalog</code> <code>ADLS Gen2</code> <code>SQL Server</code> <code>Metadata-Driven</code> <code>Logic Apps</code></td>
+    <td><code> Microsoft Azure </code> <code>Databricks</code> <code>Azure Data Factory</code> <code>PySpark</code> <code>Delta Lake</code> <code>Unity Catalog</code> <code>ADLS Gen2</code> <code>SQL Server</code> <code>Metadata-Driven</code> <code>Logic Apps</code></td>
   </tr>
 </table>
 
@@ -55,7 +55,7 @@ I solved this with a **metadata-driven design**: one reusable ADF pipeline reads
 | No visibility when a run fails | Audit log tables with row counts and status for every stage |
 | Team does not know run status | Logic Apps status email with HTML results table after every run |
 | Credentials stored in pipelines | Unity Catalog, Key Vault, and managed identities, no passwords in pipeline definitions |
-| Raw data not ready for reporting | Bronze, Silver, Gold medallion layers on 【entity-Delta¦canonical_name=Delta】 Lake |
+| Raw data not ready for reporting | Bronze, Silver, Gold medallion layers on Delta Lake |
 
 ---
 
@@ -66,11 +66,11 @@ Data flows from the source systems through ingestion and transformation to consu
 | Layer | What I Used |
 |---|---|
 | 🔄 **Ingestion** | Azure Data Factory, driven by metadata from a SQL control table |
-| ⚡ **Transformation** | Databricks with PySpark and 【entity-Delta¦canonical_name=Delta】 Lake, through Bronze, Silver, and Gold layers |
+| ⚡ **Transformation** | Databricks with PySpark and Delta Lake, through Bronze, Silver, and Gold layers |
 | 🗂 **Orchestration** | ADF pipelines with a SQL database holding control, watermark, and audit tables |
 | 🔐 **Governance & Security** | Unity Catalog, Azure Key Vault, and managed identities |
 | 📧 **Alerting** | Azure Logic Apps for automatic status emails |
-| 🚀 **CI/CD** | 【entity-GitHub¦canonical_name=GitHub】, for both ADF and Databricks repositories |
+| 🚀 **CI/CD** | Github, for both ADF and Databricks repositories |
 | 📊 **Consumption** | Databricks AI/BI Dashboards built on Gold tables |
 
 ---
@@ -80,7 +80,7 @@ Data flows from the source systems through ingestion and transformation to consu
 1. I maintain source configurations in the **table_config** control table
 2. The ADF pipeline reads the control table and picks up every active source
 3. Data is ingested from **SQL Server and CSV** sources into the Landing zone
-4. Databricks notebooks load data into **Bronze** as raw 【entity-Delta¦canonical_name=Delta】 tables
+4. Databricks notebooks load data into **Bronze** as raw Delta tables
 5. **Silver** applies cleaning, standardization, and data quality checks
 6. **Gold** builds curated reporting tables for dashboards
 7. Every stage writes to the **audit_log** table with row counts and status
@@ -92,7 +92,7 @@ Data flows from the source systems through ingestion and transformation to consu
 
 - **Metadata-driven ingestion:** One ADF pipeline ingests every source, relational or file-based, based on rows in a SQL control table
 - **Full and incremental loads:** Full reload, append, and watermark-based merge strategies, handled by the same generic notebooks
-- **Medallion architecture:** Bronze, Silver, and Gold layers on 【entity-Delta¦canonical_name=Delta】 Lake, with a supporting calendar dimension table
+- **Medallion architecture:** Bronze, Silver, and Gold layers on Delta Lake, with a supporting calendar dimension table
 - **Automated auditing and alerting:** Every stage of every run is logged, and a status email goes out automatically via Logic Apps, whether the run succeeds or fails
 - **Credential-less access:** Unity Catalog storage credentials and managed identities throughout, with no account keys or passwords in pipeline definitions
 - **CI/CD for both platforms:** Feature-branch and pull-request workflows for ADF and Databricks Repos
@@ -126,7 +126,7 @@ Data flows from the source systems through ingestion and transformation to consu
 - Built one reusable ADF pipeline that ingests SQL Server and CSV sources from a control table
 - Reduced new source onboarding to adding a configuration row
 - Implemented full reload, append, and watermark-based merge loads
-- Built Bronze, Silver, and Gold layers on 【entity-Delta¦canonical_name=Delta】 Lake
+- Built Bronze, Silver, and Gold layers on Delta Lake
 - Added audit logging and automatic email reporting for every run
 - Secured access using Unity Catalog, Key Vault, and managed identities
 - Set up CI/CD for both ADF and Databricks repositories
@@ -138,4 +138,4 @@ Data flows from the source systems through ingestion and transformation to consu
 
 ## 🛠 Tech Stack
 
-Azure Data Factory · ADLS Gen2 · Azure SQL Database · Azure Key Vault · Azure Logic Apps · Databricks · Delta Lake · Unity Catalog · PySpark · SQL Server · 【entity-GitHub¦canonical_name=GitHub】
+Azure Data Factory · ADLS Gen2 · Azure SQL Database · Azure Key Vault · Azure Logic Apps · Databricks · Delta Lake · Unity Catalog · PySpark · SQL Server · Github
