@@ -2,7 +2,7 @@
 
 # 🌩 Azure Data Engineering Projects
 
-### End-to-end Azure and Databricks data pipelines with metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.
+**End-to-end Azure and Databricks data pipelines with metadata-driven ingestion, medallion architecture, data quality, CDC, and governed lakehouse design.**
 
 </div>
 
